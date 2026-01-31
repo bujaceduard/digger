@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Strategy Board</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1a202c;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 20px;
+      color: #4a5568;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
+
+    .sidebar {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .nav-button {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a5568;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-button:hover {
+      background: #f7fafc;
+    }
+
+    .nav-button.active {
+      transform: scale(1.05);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .content-area {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      border: 2px solid;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #4299e1;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bullet-list li span:first-child {
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .metric-card {
+      padding: 24px;
+      border-radius: 16px;
+      color: white;
+      text-align: left;
+    }
+
+    .metric-card h4 {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .metric-card ul {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .metric-card li {
+      margin-bottom: 4px;
+    }
+
+    .collapsible {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .collapsible-content {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .collapsible-content.active {
+      display: block;
+    }
+
+    .arrow {
+      transition: transform 0.3s;
+    }
+
+    .arrow.rotated {
+      transform: rotate(90deg);
+    }
+
+    label.checkbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .split-bar {
+      height: 80px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid;
+      padding: 20px;
+    }
+
+    .split-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      opacity: 0.2;
+    }
+
+    .split-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .split-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .split-percent {
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .split-desc {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Brand Strategy Board</h1>
+      <p>Your Complete Social Media Playbook</p>
+    </div>
+
+    <div class="main-grid">
+      <div class="sidebar">
+        <button class="nav-button active" onclick="showSection('overview')" id="btn-overview" style="background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.4)); border-left: 4px solid #FF6B35;">
+          <span class="nav-icon">🎯</span>
+          <span>Brand Overview</span>
+        </button>
+        <button class="nav-button" onclick="showSection('audience')" id="btn-audience">
+          <span class="nav-icon">👥</span>
+          <span>Target Audience</span>
+        </button>
+        <button class="nav-button" onclick="showSection('positioning')" id="btn-positioning">
+          <span class="nav-icon">🎪</span>
+          <span>Positioning</span>
+        </button>
+        <button class="nav-button" onclick="showSection('strategy')" id="btn-strategy">
+          <span class="nav-icon">📊</span>
+          <span>Content Strategy</span>
+        </button>
+        <button class="nav-button" onclick="showSection('pillars')" id="btn-pillars">
+          <span class="nav-icon">📸</span>
+          <span>Content Pillars</span>
+        </button>
+        <button class="nav-button" onclick="showSection('platform')" id="btn-platform">
+          <span class="nav-icon">📱</span>
+          <span>Platform Strategy</span>
+        </button>
+        <button class="nav-button" onclick="showSection('calendar')" id="btn-calendar">
+          <span class="nav-icon">📅</span>
+          <span>Content Calendar</span>
+        </button>
+        <button class="nav-button" onclick="showSection('metrics')" id="btn-metrics">
+          <span class="nav-icon">📈</span>
+          <span>Metrics & KPIs</span>
+        </button>
+        <button class="nav-button" onclick="showSection('ideas')" id="btn-ideas">
+          <span class="nav-icon">💡</span>
+          <span>Content Ideas</span>
+        </button>
+        <button class="nav-button" onclick="showSection('workflow')" id="btn-workflow">
+          <span class="nav-icon">⚙️</span>
+          <span>Workflows</span>
+        </button>
+        <button class="nav-button" onclick="showSection('checklist')" id="btn-checklist">
+          <span class="nav-icon">✅</span>
+          <span>Checklists</span>
+        </button>
+      </div>
+
+      <div class="content-area">
+        <!-- OVERVIEW SECTION -->
+        <div class="section active" id="section-overview">
+          <div class="card" style="background: linear-gradient(135deg, #fff5f0, #ffe8dc); border-color: #ffb199;">
+            <h3 style="color: #c05621;">Current State</h3>
+            <ul class="bullet-list">
+              <li><span style="color: #f97316;">▸</span><span>Professional, corporate, business-focused content</span></li>
+              <li><span style="color: #f97316;">▸</span><span>Construction & real estate firm (industrial halls, apartments, buildings, houses)</span></li>
+              <li><span style="color: #f97316;">▸</span><span>Currently in sales/leasing phase with finished properties</span></li>
+            </ul>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac;">
+            <h3 style="color: #15803d;">Transformation Goal</h3>
+            <ul class="bullet-list">
+              <li><span style="color: #22c55e;">▸</span><span>Shift to 80% entertainment / 20% business content</span></li>
+              <li><span style="color: #22c55e;">▸</span><span>Integrate Gen Z thinking and trends</span></li>
+              <li><span style="color: #22c55e;">▸</span><span>Build authentic brand presence</span></li>
+              <li><span style="color: #22c55e;">▸</span><span>Stand out from boring competition</span></li>
+            </ul>
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Vision Statement</h3>
+            <input type="text" value="Become the most engaging and recognizable construction & real estate brand on social media, attracting quality leads through entertaining and valuable content">
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Mission for Social Media</h3>
+            <textarea rows="3">To build brand awareness, establish trust, and generate qualified leads by creating entertaining, educational content that makes commercial real estate accessible and interesting to our target audience while showcasing our expertise and personality.</textarea>
+          </div>
+        </div>
+
+        <!-- AUDIENCE SECTION -->
+        <div class="section" id="section-audience">
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;">
+            <h3 style="color: #1e40af;">Primary Audience</h3>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e40af; font-size: 14px;">Age Range</label>
+              <input type="text" value="30-55">
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e40af; font-size: 14px;">Job Titles/Roles</label>
+              <input type="text" value="Business owners, Operations managers, Real estate investors, Facility managers">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e40af; font-size: 14px;">Business Type/Needs</label>
+              <input type="text" value="Manufacturing, logistics, distribution, e-commerce, retail businesses needing warehouse/industrial space">
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fdf4ff, #fae8ff); border-color: #e9d5ff;">
+            <h3 style="color: #7e22ce;">Pain Points</h3>
+            <textarea rows="2">Finding the right space at the right price - balancing location, size, and budget constraints</textarea>
+            <textarea rows="2">Dealing with confusing lease terms, hidden costs, and complicated negotiations in commercial real estate</textarea>
+            <textarea rows="2">Scaling their business but uncertain about space requirements and long-term commitments</textarea>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: #5eead4;">
+            <h3 style="color: #115e59;">Goals & Desires</h3>
+            <textarea rows="2">Secure the perfect space that supports their business growth without overpaying or getting locked into bad terms</textarea>
+            <textarea rows="2">Work with a trustworthy, transparent partner who understands their business needs and simplifies the complex real estate process</textarea>
+          </div>
+        </div>
+
+        <!-- POSITIONING SECTION -->
+        <div class="section" id="section-positioning">
+          <div class="card" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde047;">
+            <h3 style="color: #a16207;">Brand Personality</h3>
+            <p style="font-size: 14px; color: #92400e; margin-bottom: 16px;">If the brand was a person at a party:</p>
+            <input type="text" value="Confident expert who knows their stuff but doesn't act superior">
+            <input type="text" value="Approachable friend who makes complex things simple and fun">
+            <input type="text" value="Energetic storyteller who keeps things interesting and real">
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac;">
+              <h3 style="color: #15803d;">We ARE</h3>
+              <textarea rows="4">Confident, approachable, honest, energetic, helpful, entertaining, authentic, transparent, relatable, knowledgeable</textarea>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #fef2f2, #fecaca); border-color: #fca5a5;">
+              <h3 style="color: #991b1b;">We ARE NOT</h3>
+              <textarea rows="4">Corporate, boring, salesy, pushy, cold, pretentious, overly formal, condescending, generic, stuffy</textarea>
+            </div>
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Positioning Statement</h3>
+            <textarea rows="3">We help business owners and real estate investors find the perfect commercial space by making the complex real estate process entertaining, transparent, and simple, unlike traditional brokers who bore you with corporate jargon and pushy sales tactics.</textarea>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); border-color: #d8b4fe;">
+            <h3 style="color: #6b21a8;">Key Differentiators</h3>
+            <input type="text" value="We make commercial real estate entertaining and accessible, not boring and intimidating">
+            <input type="text" value="You work with a real person (me) who shows up on camera, not a faceless corporate brand">
+            <input type="text" value="We're transparent, educational, and actually help you understand the process instead of just selling">
+          </div>
+        </div>
+
+        <!-- STRATEGY SECTION -->
+        <div class="section" id="section-strategy">
+          <div class="card" style="background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: #5eead4;">
+            <h3 style="color: #115e59; text-align: center; font-size: 24px; margin-bottom: 24px;">Content Split: 80/10/10 Rule</h3>
+            
+            <div class="split-bar" style="background: white; border-color: #86efac;">
+              <div class="split-bg" style="background: #22c55e; width: 80%;"></div>
+              <div class="split-content">
+                <div>
+                  <div class="split-title" style="color: #15803d;">80% - ENTERTAINMENT/ENGAGEMENT</div>
+                  <div class="split-desc" style="color: #166534;">Trends, humor, personality, behind-scenes, relatable content</div>
+                  <div class="split-desc" style="color: #166534; font-weight: 600;">Goal: Attract, engage, build awareness</div>
+                </div>
+                <div class="split-percent" style="color: #22c55e;">80%</div>
+              </div>
+            </div>
+
+            <div class="split-bar" style="background: white; border-color: #93c5fd;">
+              <div class="split-bg" style="background: #3b82f6; width: 10%;"></div>
+              <div class="split-content">
+                <div>
+                  <div class="split-title" style="color: #1e40af;">10% - EDUCATIONAL/VALUE</div>
+                  <div class="split-desc" style="color: #1e3a8a;">Tips, insights, industry knowledge (made interesting)</div>
+                  <div class="split-desc" style="color: #1e3a8a; font-weight: 600;">Goal: Build authority and trust</div>
+                </div>
+                <div class="split-percent" style="color: #3b82f6;">10%</div>
+              </div>
+            </div>
+
+            <div class="split-bar" style="background: white; border-color: #d8b4fe;">
+              <div class="split-bg" style="background: #a855f7; width: 10%;"></div>
+              <div class="split-content">
+                <div>
+                  <div class="split-title" style="color: #6b21a8;">10% - PROMOTIONAL/BUSINESS</div>
+                  <div class="split-desc" style="color: #581c87;">Property showcases, services, direct sales content</div>
+                  <div class="split-desc" style="color: #581c87; font-weight: 600;">Goal: Convert and close</div>
+                </div>
+                <div class="split-percent" style="color: #a855f7;">10%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLARS SECTION -->
+        <div class="section" id="section-pillars">
+          <div class="card" style="background: linear-gradient(135deg, #fef2f2, #fecdd3); border-color: #fda4af;" onclick="togglePillar('pillar1')">
+            <div class="collapsible">
+              <h3 style="color: #881337;">Property Showcases (But Entertaining)</h3>
+              <span class="arrow" id="arrow-pillar1">▶</span>
+            </div>
+            <div class="collapsible-content" id="content-pillar1">
+              <h4 style="color: #881337; margin-top: 16px;">Example Ideas:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>POV: You're looking for your first industrial space</span></li>
+                <li><span>•</span><span>50k sq ft vs 100k sq ft - here's the difference</span></li>
+                <li><span>•</span><span>Property tours with trending audio</span></li>
+                <li><span>•</span><span>What $X gets you in [location]</span></li>
+                <li><span>•</span><span>Guess the square footage challenge</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;" onclick="togglePillar('pillar2')">
+            <div class="collapsible">
+              <h3 style="color: #1e40af;">You As The Expert/Character</h3>
+              <span class="arrow" id="arrow-pillar2">▶</span>
+            </div>
+            <div class="collapsible-content" id="content-pillar2">
+              <h4 style="color: #1e40af; margin-top: 16px;">Example Ideas:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>Get ready with me to show a 200k sq ft warehouse</span></li>
+                <li><span>•</span><span>"Telling my boss I accidentally..." series</span></li>
+                <li><span>•</span><span>Things clients ask me</span></li>
+                <li><span>•</span><span>React to wild property requests</span></li>
+                <li><span>•</span><span>Day in the life of a real estate agent</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde047;" onclick="togglePillar('pillar3')">
+            <div class="collapsible">
+              <h3 style="color: #a16207;">Education (But Make It Fun)</h3>
+              <span class="arrow" id="arrow-pillar3">▶</span>
+            </div>
+            <div class="collapsible-content" id="content-pillar3">
+              <h4 style="color: #a16207; margin-top: 16px;">Example Ideas:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>Here's what you're actually paying for in an industrial lease</span></li>
+                <li><span>•</span><span>5 red flags when touring spaces</span></li>
+                <li><span>•</span><span>Why this weird design feature actually matters</span></li>
+                <li><span>•</span><span>Breaking down industry jargon</span></li>
+                <li><span>•</span><span>Myth-busting common misconceptions</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fdf4ff, #fae8ff); border-color: #e9d5ff;" onclick="togglePillar('pillar4')">
+            <div class="collapsible">
+              <h3 style="color: #7e22ce;">Trends & Culture</h3>
+              <span class="arrow" id="arrow-pillar4">▶</span>
+            </div>
+            <div class="collapsible-content" id="content-pillar4">
+              <h4 style="color: #7e22ce; margin-top: 16px;">Example Ideas:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>Current trending audio + property showcase</span></li>
+                <li><span>•</span><span>"Hearing ___ for the first time" but it's unrealistic client requests</span></li>
+                <li><span>•</span><span>Expectation vs Reality formats</span></li>
+                <li><span>•</span><span>Property tours with trending formats</span></li>
+                <li><span>•</span><span>Challenges adapted to real estate</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: #5eead4;" onclick="togglePillar('pillar5')">
+            <div class="collapsible">
+              <h3 style="color: #115e59;">Behind The Business</h3>
+              <span class="arrow" id="arrow-pillar5">▶</span>
+            </div>
+            <div class="collapsible-content" id="content-pillar5">
+              <h4 style="color: #115e59; margin-top: 16px;">Example Ideas:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>"Meet the team" series</span></li>
+                <li><span>•</span><span>How deals actually happen</span></li>
+                <li><span>•</span><span>Celebrating wins and milestones</span></li>
+                <li><span>•</span><span>Bloopers and outtakes</span></li>
+                <li><span>•</span><span>Office culture and team dynamics</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATFORM SECTION -->
+        <div class="section" id="section-platform">
+          <div class="card" style="background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #fbcfe8;">
+            <h3 style="color: #9f1239;">Instagram</h3>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #9f1239; font-size: 14px;">Reels Strategy</label>
+              <textarea rows="2">Primary content focus - entertaining property tours, trending audio adaptations, day-in-the-life content, quick tips. Fast-paced, hook in first 3 seconds, captions on.</textarea>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #9f1239; font-size: 14px;">Stories Strategy</label>
+              <textarea rows="2">Behind-the-scenes moments, day-to-day activities, Q&A sessions, polls to engage audience, sneak peeks of upcoming content, personal moments to build connection.</textarea>
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #9f1239; font-size: 14px;">Posting Frequency</label>
+              <input type="text" value="5-7 Reels per week, Daily Stories">
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #1f2937, #111827); border-color: #374151; color: white;">
+            <h3 style="color: white;">TikTok</h3>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: white; font-size: 14px;">Content Focus</label>
+              <textarea rows="2" style="background: #374151; color: white; border-color: #4b5563;">More casual, trend-first approach. Jump on trending sounds quickly, lean into humor and relatability, experiment with formats. Less polished, more authentic and raw.</textarea>
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: white; font-size: 14px;">Posting Frequency</label>
+              <input type="text" value="3-5 videos per week (can repurpose from Instagram with TikTok-specific edits)" style="background: #374151; color: white; border-color: #4b5563;">
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;">
+            <h3 style="color: #1e40af;">LinkedIn</h3>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e40af; font-size: 14px;">Content Strategy</label>
+              <textarea rows="2">More professional but still engaging. Thought leadership on real estate trends, market insights, success stories, educational content. Can be slightly more formal but maintain personality.</textarea>
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e40af; font-size: 14px;">Posting Frequency</label>
+              <input type="text" value="2-3 posts per week">
+            </div>
+          </div>
+        </div>
+
+        <!-- CALENDAR SECTION -->
+        <div class="section" id="section-calendar">
+          <div class="card" style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); border-color: #d8b4fe;">
+            <h3 style="color: #6b21a8; text-align: center; font-size: 24px; margin-bottom: 24px;">Weekly Schedule Template</h3>
+            
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #c2410c;">Monday</label>
+              <input type="text" value="Educational content - Industry tips, how-tos, myth-busting">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #a16207;">Tuesday</label>
+              <input type="text" value="Property showcase - Entertaining tour or comparison">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #15803d;">Wednesday</label>
+              <input type="text" value="Trending content - Adapt current trend to real estate">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #0e7490;">Thursday</label>
+              <input type="text" value="Personal/Character content - Day in life, behind-scenes">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #7e22ce;">Friday</label>
+              <input type="text" value="Fun/Entertainment - Humorous take, relatable content">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #4338ca;">Saturday</label>
+              <input type="text" value="Community engagement - Q&A, follower content, polls">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #475569;">Sunday</label>
+              <input type="text" value="Inspirational or success story - Client wins, transformations">
+            </div>
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Monthly Content Mix</h3>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px; align-items: center;">
+              <label style="font-weight: 600; width: 80px;">Week 1:</label>
+              <input type="text" value="Property Showcase Focus - Highlight available spaces" style="flex: 1;">
+            </div>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px; align-items: center;">
+              <label style="font-weight: 600; width: 80px;">Week 2:</label>
+              <input type="text" value="Educational Focus - Industry insights and tips" style="flex: 1;">
+            </div>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px; align-items: center;">
+              <label style="font-weight: 600; width: 80px;">Week 3:</label>
+              <input type="text" value="Trending & Fun - Jump on current trends" style="flex: 1;">
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <label style="font-weight: 600; width: 80px;">Week 4:</label>
+              <input type="text" value="Review & Refresh - Best performers + new experiments" style="flex: 1;">
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: #5eead4;">
+            <h3 style="color: #115e59;">Content Batching Schedule</h3>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #115e59; font-size: 14px;">When you'll batch content</label>
+              <input type="text" value="Every Sunday afternoon (2-4 hours dedicated filming session)">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #115e59; font-size: 14px;">How far in advance</label>
+              <input type="text" value="1 week ahead - create 5-7 pieces of content per session">
+            </div>
+          </div>
+        </div>
+
+        <!-- METRICS SECTION -->
+        <div class="section" id="section-metrics">
+          <div class="grid-3">
+            <div class="metric-card" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">
+              <h4>AWARENESS</h4>
+              <ul>
+                <li>• Reach</li>
+                <li>• Impressions</li>
+                <li>• Follower Growth</li>
+              </ul>
+            </div>
+            <div class="metric-card" style="background: linear-gradient(135deg, #22c55e, #10b981);">
+              <h4>ENGAGEMENT</h4>
+              <ul>
+                <li>• Engagement Rate</li>
+                <li>• Comments</li>
+                <li>• Shares & Saves</li>
+              </ul>
+            </div>
+            <div class="metric-card" style="background: linear-gradient(135deg, #a855f7, #ec4899);">
+              <h4>CONVERSION</h4>
+              <ul>
+                <li>• Website Clicks</li>
+                <li>• DM Inquiries</li>
+                <li>• Lead Forms</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Set Your Targets</h3>
+            <div style="margin-bottom: 16px; display: flex; gap: 16px; align-items: center;">
+              <label style="font-weight: 600; width: 200px;">Follower Growth Target:</label>
+              <input type="text" value="+500 followers per month" style="flex: 1;">
+            </div>
+            <div style="margin-bottom: 16px; display: flex; gap: 16px; align-items: center;">
+              <label style="font-weight: 600; width: 200px;">Engagement Rate Target:</label>
+              <input type="text" value="5-8% average engagement rate" style="flex: 1;">
+            </div>
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <label style="font-weight: 600; width: 200px;">Monthly Leads Target:</label>
+              <input type="text" value="15-20 qualified leads from social media" style="flex: 1;">
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fff7ed, #fed7aa); border-color: #fdba74;">
+            <h3 style="color: #c2410c;">Monthly Review Checklist</h3>
+            <label class="checkbox"><input type="checkbox"><span>What content performed best?</span></label>
+            <label class="checkbox"><input type="checkbox"><span>What trends did we capitalize on?</span></label>
+            <label class="checkbox"><input type="checkbox"><span>What flopped and why?</span></label>
+            <label class="checkbox"><input type="checkbox"><span>What should we do more of?</span></label>
+            <label class="checkbox"><input type="checkbox"><span>What should we stop doing?</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Are we hitting our KPI targets?</span></label>
+          </div>
+        </div>
+
+        <!-- IDEAS SECTION -->
+        <div class="section" id="section-ideas">
+          <div class="card" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde047;">
+            <h3 style="color: #a16207;">Property Showcase Ideas</h3>
+            <ul class="bullet-list" style="font-size: 14px; margin-bottom: 16px;">
+              <li><span>💡</span><span>"What $X gets you in [location]"</span></li>
+              <li><span>💡</span><span>Property tour but I only show the cool features</span></li>
+              <li><span>💡</span><span>Guess the square footage challenge</span></li>
+              <li><span>💡</span><span>This vs That property comparison</span></li>
+              <li><span>💡</span><span>"You won't believe what's inside this warehouse"</span></li>
+            </ul>
+            <textarea rows="3" placeholder="Add your own ideas..."></textarea>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;">
+            <h3 style="color: #1e40af;">Educational Ideas</h3>
+            <ul class="bullet-list" style="font-size: 14px; margin-bottom: 16px;">
+              <li><span>📚</span><span>"Things nobody tells you about industrial leasing"</span></li>
+              <li><span>📚</span><span>Red flags when touring spaces</span></li>
+              <li><span>📚</span><span>Breaking down complex real estate terms</span></li>
+              <li><span>📚</span><span>"Here's what ___ actually means"</span></li>
+              <li><span>📚</span><span>Common misconceptions about commercial property</span></li>
+            </ul>
+            <textarea rows="3" placeholder="Add your own ideas..."></textarea>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fef2f2, #fecdd3); border-color: #fda4af;">
+            <h3 style="color: #881337;">Personal/Character Ideas</h3>
+            <ul class="bullet-list" style="font-size: 14px; margin-bottom: 16px;">
+              <li><span>🎭</span><span>Day in the life series</span></li>
+              <li><span>🎭</span><span>"Things clients say to me"</span></li>
+              <li><span>🎭</span><span>My reaction when [relatable situation]</span></li>
+              <li><span>🎭</span><span>Q&A with followers</span></li>
+              <li><span>🎭</span><span>"Get ready with me" to show properties</span></li>
+            </ul>
+            <textarea rows="3" placeholder="Add your own ideas..."></textarea>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); border-color: #d8b4fe;">
+            <h3 style="color: #6b21a8;">Trending Formats to Adapt</h3>
+            <textarea rows="6" placeholder="Keep track of trending sounds, formats, and challenges you want to adapt..."></textarea>
+          </div>
+        </div>
+
+        <!-- WORKFLOW SECTION -->
+        <div class="section" id="section-workflow">
+          <h2 style="text-align: center; font-size: 24px; margin-bottom: 24px; color: #1a202c;">Content Creation Workflow</h2>
+          
+          <div class="card" style="background: linear-gradient(135deg, #fff5f0, #ffe8dc); border-color: #ffb199;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #c05621;">1</div>
+              <h3 style="color: #c05621;">Ideation</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Weekly brainstorm session</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Monitor trends daily</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Add ideas to bank</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Review analytics for insights</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde047;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #a16207;">2</div>
+              <h3 style="color: #a16207;">Planning</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Monthly calendar planning</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Weekly schedule finalization</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Script/outline key content</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Identify resources needed</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #15803d;">3</div>
+              <h3 style="color: #15803d;">Production</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Batch filming session</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Location scouting if needed</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Equipment checklist</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Capture B-roll</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1e40af;">4</div>
+              <h3 style="color: #1e40af;">Editing</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Edit within timeframe</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Add captions/text</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Add music/sounds</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Brand elements</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #fbcfe8;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-center; font-weight: 700; color: #9f1239;">5</div>
+              <h3 style="color: #9f1239;">Scheduling</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Write captions</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Add hashtags</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Schedule posts</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Set engagement reminders</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eef2ff, #e0e7ff); border-color: #c7d2fe;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #4338ca;">6</div>
+              <h3 style="color: #4338ca;">Engagement</h3>
+            </div>
+            <label class="checkbox"><input type="checkbox"><span>Respond to comments</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Monitor DMs</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Engage with audience</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Track performance</span></label>
+          </div>
+
+          <div class="card" style="background: white; border-color: #e2e8f0;">
+            <h3>Tools & Resources</h3>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px;">
+              <label style="font-weight: 600; width: 140px;">Camera/Phone:</label>
+              <input type="text" value="iPhone 14/15 Pro or similar (4K video capability)" style="flex: 1;">
+            </div>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px;">
+              <label style="font-weight: 600; width: 140px;">Editing Software:</label>
+              <input type="text" value="CapCut (mobile + desktop) for quick edits, Adobe Premiere for advanced" style="flex: 1;">
+            </div>
+            <div style="margin-bottom: 12px; display: flex; gap: 12px;">
+              <label style="font-weight: 600; width: 140px;">Scheduling Tool:</label>
+              <input type="text" value="Later or Meta Business Suite for scheduling" style="flex: 1;">
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <label style="font-weight: 600; width: 140px;">Analytics Tool:</label>
+              <input type="text" value="Native Instagram/TikTok Insights + monthly spreadsheet tracking" style="flex: 1;">
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKLIST SECTION -->
+        <div class="section" id="section-checklist">
+          <div class="card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac;">
+            <h3 style="color: #15803d;">Pre-Post Checklist</h3>
+            <label class="checkbox"><input type="checkbox"><span>Content aligns with brand pillar</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Fits 80/10/10 split</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Caption is engaging</span></label>
+            <label class="checkbox"><input type="checkbox"><span>CTA is clear</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Hashtags are relevant</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Tagged relevant accounts</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Scheduled for optimal time</span></label>
+            <label class="checkbox"><input type="checkbox"><span>On-brand visually</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd;">
+            <h3 style="color: #1e40af;">Monthly Content Audit</h3>
+            <label class="checkbox"><input type="checkbox"><span>Review top 10 posts</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Identify patterns in performance</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Update content ideas bank</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Adjust strategy if needed</span></label>
+            <label class="checkbox"><input type="checkbox"><span>Plan next month's content</span></label>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #fbcfe8;">
+            <h3 style="color: #9f1239;">Engagement Guidelines</h3>
+            <div style="margin-bottom: 16px;">
+              <h4 style="color: #9f1239;">Response Times:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>All comments: Within 2 hours (when possible)</span></li>
+                <li><span>•</span><span>All DMs: Within 4 hours</span></li>
+                <li><span>•</span><span>Mentions: Within 24 hours</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="color: #9f1239;">How to Respond:</h4>
+              <ul class="bullet-list" style="font-size: 14px;">
+                <li><span>•</span><span>Stay on-brand</span></li>
+                <li><span>•</span><span>Be helpful and add value</span></li>
+                <li><span>•</span><span>Move sales conversations to DM</span></li>
+                <li><span>•</span><span>Maintain friendly, professional tone</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>This is a living document. Update regularly based on performance, trends, and business goals.</p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+      
+      // Remove active class from all buttons
+      const buttons = document.querySelectorAll('.nav-button');
+      buttons.forEach(button => {
+        button.classList.remove('active');
+        button.style.background = 'transparent';
+        button.style.borderLeft = 'none';
+      });
+      
+      // Show selected section
+      document.getElementById('section-' + sectionId).classList.add('active');
+      
+      // Highlight active button
+      const activeButton = document.getElementById('btn-' + sectionId);
+      activeButton.classList.add('active');
+      
+      // Color mapping for buttons
+      const colors = {
+        'overview': '#FF6B35',
+        'audience': '#F7931E',
+        'positioning': '#FDC830',
+        'strategy': '#37B86B',
+        'pillars': '#4ECDC4',
+        'platform': '#5B9BD5',
+        'calendar': '#9B59B6',
+        'metrics': '#E74C3C',
+        'ideas': '#F39C12',
+        'workflow': '#34495E',
+        'checklist': '#16A085'
+      };
+      
+      const color = colors[sectionId];
+      activeButton.style.background = `linear-gradient(135deg, ${color}20, ${color}40)`;
+      activeButton.style.borderLeft = `4px solid ${color}`;
+    }
+
+    function togglePillar(pillarId) {
+      const content = document.getElementById('content-' + pillarId);
+      const arrow = document.getElementById('arrow-' + pillarId);
+      
+      if (content.classList.contains('active')) {
+        content.classList.remove('active');
+        arrow.classList.remove('rotated');
+      } else {
+        content.classList.add('active');
+        arrow.classList.add('rotated');
+      }
+    }
+  </script>
+</body>
+</html>
